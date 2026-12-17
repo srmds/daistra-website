@@ -8,7 +8,7 @@ This repository contains the code base of the daistra website: <https://daistra.
 **Prerequisites**
 
 - [nvm](https://github.com/nvm-sh/nvm)
-- [Node v20+](https://nodejs.org/en)
+- [Node v22+](https://nodejs.org/en)
 
 ## Set up and configure
 
