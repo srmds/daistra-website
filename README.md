@@ -97,9 +97,17 @@ GitHub is connected to Worker `daistra-website`:
 
 | Event | What happens |
 |-------|----------------|
-| Open / push a **PR** | Preview (“dev”) via `npx cf previews deploy`. Cloudflare posts a check + Preview URL on the PR. |
+| Open / push a **PR** | Preview (“dev”) via `npx cf previews deploy`. Cloudflare posts a check plus **Preview URL** and **Branch Preview URL** on the PR. |
 | **Merge to `main`** | Production via `npm run build` + `npx cf deploy --prebuilt` → live on `daistra.com` / `daistra.nl`. |
 
-`main` is protected: merges require the **`Workers Builds: daistra-website`** check to pass. Node **22** is set as a Workers Builds env var (also via `.nvmrc`).
+Preview hosts (workers.dev), gated by **Cloudflare Access**:
 
-Config lives in `cloudflare.config.ts` (includes fetch routes for `daistra.com` and `daistra.nl`).
+| Kind | Example |
+|------|---------|
+| Branch Preview URL | `https://<branch>-daistra-website.daistra-forward.workers.dev` |
+| Preview / deployment URL | `https://<id>-daistra-website.daistra-forward.workers.dev` |
+| Production workers.dev | https://daistra-website.daistra-forward.workers.dev (public) |
+
+Production custom domains (`daistra.com` / `daistra.nl`) stay public.
+
+`main` is protected: merges require the **`Workers Builds: daistra-website`** check to pass. Node **22** is set as a Workers Builds env var (also via `.nvmrc`). `workersDev` and `previewUrls` stay enabled in `cloudflare.config.ts` so those URLs keep working alongside the custom domain routes.
