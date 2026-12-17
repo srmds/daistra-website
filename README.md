@@ -91,12 +91,15 @@ Local deploy:
 npm run deploy
 ```
 
-For Cloudflare **Workers Builds** (Git integration), set:
+### CI / CD (Workers Builds)
 
-| Setting | Value |
-|---------|-------|
-| Build command | `npm run build` |
-| Deploy command | `npx cf deploy --prebuilt` |
-| Node version | `22` (via `.nvmrc` / `NODE_VERSION`) |
+GitHub is connected to Worker `daistra-website`:
 
-Config lives in `cloudflare.config.ts`. Attach custom domains (`daistra.com`, `daistra.nl`) on the Worker after the first successful deploy.
+| Event | What happens |
+|-------|----------------|
+| Open / push a **PR** | Preview build (“dev”) via `npm run build` + `npx cf previews deploy --prebuilt`. Cloudflare posts a check + Preview URL on the PR. |
+| **Merge to `main`** | Production build via `npm run build` + `npx cf deploy --prebuilt` → live on `daistra.com` / `daistra.nl`. |
+
+`main` is protected: merges require the **`Workers Builds: daistra-website`** check to pass. Node **22** is set as a Workers Builds env var (also via `.nvmrc`).
+
+Config lives in `cloudflare.config.ts` (includes fetch routes for `daistra.com` and `daistra.nl`).

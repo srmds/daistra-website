@@ -1,4 +1,4 @@
-import { defineConfig } from 'cf/config';
+import { defineConfig, triggers } from 'cf/config';
 
 export default defineConfig({
 	worker: {
@@ -7,6 +7,12 @@ export default defineConfig({
 		compatibilityFlags: ['nodejs_compat'],
 		observability: {
 			enabled: true
-		}
+		},
+		triggers: [
+			triggers.fetch({ pattern: 'daistra.com', zone: 'daistra.com' }),
+			triggers.fetch({ pattern: 'daistra.com/*', zone: 'daistra.com' }),
+			triggers.fetch({ pattern: 'daistra.nl', zone: 'daistra.nl' }),
+			triggers.fetch({ pattern: 'daistra.nl/*', zone: 'daistra.nl' })
+		]
 	}
 });
