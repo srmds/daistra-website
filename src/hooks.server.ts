@@ -1,4 +1,4 @@
-import { localeFromParam } from '$lib/i18n';
+import { localeFromParam } from '#lib/i18n';
 
 export async function handle({ event, resolve }) {
 	const lang = localeFromParam(event.params.lang);
