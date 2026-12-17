@@ -2,13 +2,31 @@
 	import GoToTop from "#lib/components/GoToTop.svelte"
 	import { page } from '$app/state';
 	import { i, localeFromParam, setLanguage } from '#lib/i18n';
+	import { absoluteUrl, DEFAULT_OG_IMAGE } from '#lib/seo';
+	import SvelteSeo from "svelte-seo";
+	import { parsePhoneNumberFromString, getCountries, getCountryCallingCode } from 'libphonenumber-js';
+	import type { CountryCode } from 'libphonenumber-js';
 
 	$: lang = localeFromParam(page.params.lang);
 	$: setLanguage(lang);
-    import SvelteSeo from "svelte-seo";
-    import { onMount } from 'svelte';
-    import { parsePhoneNumberFromString, getCountries, getCountryCallingCode } from 'libphonenumber-js';
-    import type { CountryCode } from 'libphonenumber-js';
+	$: canonical = absoluteUrl(page.url);
+	$: ogImage = absoluteUrl(page.url, DEFAULT_OG_IMAGE);
+	$: jsonLd = JSON.stringify({
+		'@context': 'https://schema.org',
+		'@type': 'Organization',
+		name: 'Daistra',
+		url: absoluteUrl(page.url, `/${lang}`),
+		logo: absoluteUrl(page.url, '/images/daistra-logo-full.png'),
+		description: i('page_description', lang),
+		address: {
+			'@type': 'PostalAddress',
+			streetAddress: 'Scheveningseweg 60-8',
+			postalCode: '2517 KW',
+			addressLocality: 'The Hague',
+			addressCountry: 'NL'
+		},
+		sameAs: ['https://www.linkedin.com/company/daistra', 'https://github.com/srmds/daistra-website']
+	});
 
 	// Web3Forms access key (public per https://docs.web3forms.com/getting-started/installation)
 	const WEB3FORMS_ACCESS_KEY = '40863508-069e-4a2b-bd58-343c719452e3';
@@ -62,21 +80,8 @@
 		captchaLang = locale;
 	}
 
-    var curUrl = ``;
-	// strip off localization path
-    onMount(() => {
-		curUrl = window.location.hostname;
-	});
-
 	$: if (captchaContainer && lang) {
 		renderCaptcha(lang);
-	}
-
-	// if language is nl, then we have removed the nl domain, add it back, yes this is ugly and buggy
-	if (curUrl.includes(".nl") === false) {
-		curUrl = String(curUrl).replace(lang, '')
-	} else {
-		curUrl = String(curUrl).substring(0, curUrl.length - 2);
 	}
 
 	let formSubmitted = false;
@@ -352,38 +357,34 @@
 <SvelteSeo
   title={i("page_title")}
   description={i("page_description")}
-  canonical={curUrl}
-  keywords="data strategy, ai strategy, dataops, mlops, llmops, aiops, ai governance, eu ai act, responsible ai, genai, rag, data engineering, machine learning, data strategie, ai strategie"
+  canonical={canonical}
+  keywords="data strategy, AI strategy, DataOps, MLOps, LLMOps, AIOps, AI governance, EU AI Act, GenAI"
   openGraph={{
     title: i('page_title'),
     description: i("page_description"),
-    url: String(curUrl),
+    url: canonical,
     type: "website",
     images: [
       {
-        url: "https://" + String(curUrl) + "/images/daistra-logo-full.png",
+        url: ogImage,
         alt: "Daistra Data & AI Strategy",
-      },
-      {
-        url: "https://" + String(curUrl) + "/images/business-data-ai-strategy.svg",
-        alt: "Business-led data and AI alignment with Data Governance, AI Governance, DataOps, MLOps, LLMOps, and AIOps",
-      },
-      {
-        url: "https://" + String(curUrl) + "/images/data-ai-strategy.svg",
-        alt: "Data and AI operating model with Data Governance, AI Governance, and XOps execution layers"
-      },
-      {
-        url: "https://" + String(curUrl) + "/images/business-card-steven-ramdas.png",
-        alt: "Steven Ramdas, Founder and AI Solution Architect at Daistra"
       },
     ],
     site_name: i('page_title'),
   }}
+  twitter={{
+    card: 'summary_large_image',
+    title: i('page_title'),
+    description: i('page_description'),
+    image: ogImage,
+  }}
 />
 
-<section id="about">
-	<h1 class="sr-only">{i("seo_h1")}</h1>
+<svelte:head>
+	{@html `<script type="application/ld+json">${jsonLd}</script>`}
+</svelte:head>
 
+<section id="about">
 	<div id="banner" class="relative min-h-[100svh] overflow-hidden bg-brand-950">
 		<div class="absolute inset-0 bg-hero-mesh" aria-hidden="true"></div>
 		<div class="absolute inset-0 pixel-grid opacity-60" aria-hidden="true"></div>
@@ -400,9 +401,9 @@
 					<p class="mb-5 text-xs font-semibold uppercase tracking-[0.35em] text-cyan-light sm:text-sm">
 						Data &amp; AI {i("banner_subscript")}
 					</p>
-					<h2 class="font-display mb-6 text-4xl font-bold leading-[1.1] tracking-wide text-white sm:text-5xl lg:text-6xl">
+					<h1 class="font-display mb-6 text-4xl font-bold leading-[1.1] tracking-wide text-white sm:text-5xl lg:text-6xl">
 						{i("banner_headline")}
-					</h2>
+					</h1>
 					<p class="mb-10 max-w-xl text-lg leading-relaxed text-slate-300 md:text-xl lg:mx-0 mx-auto">
 						{i("banner_tagline")}
 					</p>
