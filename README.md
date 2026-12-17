@@ -97,8 +97,8 @@ GitHub is connected to Worker `daistra-website`:
 
 | Event | What happens |
 |-------|----------------|
-| Open / push a **PR** | Preview build (“dev”) via `npm run build` + `npx cf previews deploy --prebuilt`. Cloudflare posts a check + Preview URL on the PR. |
-| **Merge to `main`** | Production build via `npm run build` + `npx cf deploy --prebuilt` → live on `daistra.com` / `daistra.nl`. |
+| Open / push a **PR** | Preview (“dev”) via `npx cf previews deploy`. Cloudflare posts a check + Preview URL on the PR. |
+| **Merge to `main`** | Production via `npm run build` + `npx cf deploy --prebuilt` → live on `daistra.com` / `daistra.nl`. |
 
 `main` is protected: merges require the **`Workers Builds: daistra-website`** check to pass. Node **22** is set as a Workers Builds env var (also via `.nvmrc`).
 

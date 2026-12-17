@@ -1,6 +1,6 @@
 import { defineConfig, triggers } from 'cf/config';
 
-export default defineConfig({
+export default defineConfig(({ isPreview }) => ({
 	worker: {
 		name: 'daistra-website',
 		compatibilityDate: '2025-12-17',
@@ -8,11 +8,16 @@ export default defineConfig({
 		observability: {
 			enabled: true
 		},
-		triggers: [
-			triggers.fetch({ pattern: 'daistra.com', zone: 'daistra.com' }),
-			triggers.fetch({ pattern: 'daistra.com/*', zone: 'daistra.com' }),
-			triggers.fetch({ pattern: 'daistra.nl', zone: 'daistra.nl' }),
-			triggers.fetch({ pattern: 'daistra.nl/*', zone: 'daistra.nl' })
-		]
+		// Preview uploads reject the `triggers` field; production routes stay on the Worker.
+		...(isPreview
+			? {}
+			: {
+					triggers: [
+						triggers.fetch({ pattern: 'daistra.com', zone: 'daistra.com' }),
+						triggers.fetch({ pattern: 'daistra.com/*', zone: 'daistra.com' }),
+						triggers.fetch({ pattern: 'daistra.nl', zone: 'daistra.nl' }),
+						triggers.fetch({ pattern: 'daistra.nl/*', zone: 'daistra.nl' })
+					]
+				})
 	}
-});
+}));
