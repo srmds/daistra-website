@@ -80,3 +80,23 @@ Content is defined in `languages/en.json` and `languages/nl.json` (keys prefixed
 The page component lives at `src/routes/[lang]/privacy/+page.svelte`.
 
 Visiting `/` redirects to `/en` by default (`src/routes/+page.server.ts`). Use `/nl` for the Dutch homepage.
+
+## Deploy (Cloudflare Workers)
+
+This project targets **Cloudflare Workers** (Static Assets) via `@sveltejs/adapter-cloudflare` 10+. Cloudflare Pages is no longer supported by this adapter.
+
+Local deploy:
+
+```bash
+npm run deploy
+```
+
+For Cloudflare **Workers Builds** (Git integration), set:
+
+| Setting | Value |
+|---------|-------|
+| Build command | `npm run build` |
+| Deploy command | `npx cf deploy --prebuilt` |
+| Node version | `22` (via `.nvmrc` / `NODE_VERSION`) |
+
+Config lives in `cloudflare.config.ts`. Attach custom domains (`daistra.com`, `daistra.nl`) on the Worker after the first successful deploy.
