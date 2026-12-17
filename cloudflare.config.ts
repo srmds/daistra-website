@@ -5,6 +5,9 @@ export default defineConfig(({ isPreview }) => ({
 		name: 'daistra-website',
 		compatibilityDate: '2025-12-17',
 		compatibilityFlags: ['nodejs_compat'],
+		// Needed once custom routes exist; otherwise preview/dev workers.dev URLs stay off.
+		workersDev: true,
+		previewUrls: true,
 		observability: {
 			enabled: true
 		},

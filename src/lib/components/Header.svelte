@@ -1,10 +1,12 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { i, languages, localeFromParam, localizedPath, setLanguage, switchLanguage } from '#lib/i18n';
+	import { i, localeFromParam, setLanguage, switchLanguage } from '#lib/i18n';
+	import { hreflangLinks } from '#lib/seo';
 	import { onMount } from 'svelte';
 
 	$: lang = localeFromParam(page.params.lang);
 	$: setLanguage(lang);
+	$: alternates = hreflangLinks(page.url);
 
 	let scrolled = false;
 	let mobileOpen = false;
@@ -31,7 +33,7 @@
 	<div class="section-shell-wide">
 		<div class="flex h-[5.25rem] items-center justify-between gap-6 sm:h-[5.5rem]">
 			<a
-				href={page.url.pathname}
+				href={`/${lang}`}
 				class="inline-flex shrink-0 items-center {!scrolled
 					? 'rounded-xl bg-white/95 px-3 py-2 shadow-sm'
 					: ''}"
@@ -170,7 +172,7 @@
 		</nav>
 	{/if}
 
-	{#each languages as altLang}
-		<link rel="alternate" hreflang={altLang} href={localizedPath(page.url.pathname, altLang)} />
+	{#each alternates as alt}
+		<link rel="alternate" hreflang={alt.hreflang} href={alt.href} />
 	{/each}
 </header>

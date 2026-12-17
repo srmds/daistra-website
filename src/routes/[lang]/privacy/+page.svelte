@@ -1,10 +1,13 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { i, localeFromParam, setLanguage } from '#lib/i18n';
+	import { absoluteUrl, DEFAULT_OG_IMAGE } from '#lib/seo';
 	import SvelteSeo from 'svelte-seo';
 
 	$: lang = localeFromParam(page.params.lang);
 	$: setLanguage(lang);
+	$: canonical = absoluteUrl(page.url);
+	$: ogImage = absoluteUrl(page.url, DEFAULT_OG_IMAGE);
 
 	$: analyticsItems = [
 		i('privacy_analytics_item_1', lang),
@@ -22,6 +25,15 @@
 <SvelteSeo
 	title={i('privacy_page_title', lang)}
 	description={i('privacy_meta_description', lang)}
+	canonical={canonical}
+	openGraph={{
+		title: i('privacy_page_title', lang),
+		description: i('privacy_meta_description', lang),
+		url: canonical,
+		type: 'website',
+		images: [{ url: ogImage, alt: 'Daistra' }],
+		site_name: i('page_title', lang)
+	}}
 />
 
 <article class="section-shell py-16 lg:py-20">
