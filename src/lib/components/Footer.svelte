@@ -1,8 +1,8 @@
 <script>
-	import { page } from '$app/stores';
-	import { i, localeFromParam, setLanguage } from '$lib/i18n';
+	import { page } from '$app/state';
+	import { i, localeFromParam, setLanguage } from '#lib/i18n';
 
-	$: lang = localeFromParam($page.params.lang);
+	$: lang = localeFromParam(page.params.lang);
 	$: setLanguage(lang);
 	let year = new Date().getFullYear();
 </script>

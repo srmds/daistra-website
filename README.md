@@ -8,7 +8,7 @@ This repository contains the code base of the daistra website: <https://daistra.
 **Prerequisites**
 
 - [nvm](https://github.com/nvm-sh/nvm)
-- [Node v20+](https://nodejs.org/en)
+- [Node v22+](https://nodejs.org/en)
 
 ## Set up and configure
 
@@ -80,3 +80,26 @@ Content is defined in `languages/en.json` and `languages/nl.json` (keys prefixed
 The page component lives at `src/routes/[lang]/privacy/+page.svelte`.
 
 Visiting `/` redirects to `/en` by default (`src/routes/+page.server.ts`). Use `/nl` for the Dutch homepage.
+
+## Deploy (Cloudflare Workers)
+
+This project targets **Cloudflare Workers** (Static Assets) via `@sveltejs/adapter-cloudflare` 10+. Cloudflare Pages is no longer supported by this adapter.
+
+Local deploy:
+
+```bash
+npm run deploy
+```
+
+### CI / CD (Workers Builds)
+
+GitHub is connected to Worker `daistra-website`:
+
+| Event | What happens |
+|-------|----------------|
+| Open / push a **PR** | Preview (“dev”) via `npx cf previews deploy`. Cloudflare posts a check + Preview URL on the PR. |
+| **Merge to `main`** | Production via `npm run build` + `npx cf deploy --prebuilt` → live on `daistra.com` / `daistra.nl`. |
+
+`main` is protected: merges require the **`Workers Builds: daistra-website`** check to pass. Node **22** is set as a Workers Builds env var (also via `.nvmrc`).
+
+Config lives in `cloudflare.config.ts` (includes fetch routes for `daistra.com` and `daistra.nl`).

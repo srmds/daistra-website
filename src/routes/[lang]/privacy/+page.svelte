@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { page } from '$app/stores';
-	import { i, localeFromParam, setLanguage } from '$lib/i18n';
+	import { page } from '$app/state';
+	import { i, localeFromParam, setLanguage } from '#lib/i18n';
 	import SvelteSeo from 'svelte-seo';
 
-	$: lang = localeFromParam($page.params.lang);
+	$: lang = localeFromParam(page.params.lang);
 	$: setLanguage(lang);
 
 	$: analyticsItems = [

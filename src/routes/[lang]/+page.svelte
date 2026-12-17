@@ -1,9 +1,9 @@
 <script lang="ts">
-	import GoToTop from "$lib/components/GoToTop.svelte"
-	import { page } from '$app/stores';
-	import { i, localeFromParam, setLanguage } from '$lib/i18n';
+	import GoToTop from "#lib/components/GoToTop.svelte"
+	import { page } from '$app/state';
+	import { i, localeFromParam, setLanguage } from '#lib/i18n';
 
-	$: lang = localeFromParam($page.params.lang);
+	$: lang = localeFromParam(page.params.lang);
 	$: setLanguage(lang);
     import SvelteSeo from "svelte-seo";
     import { onMount } from 'svelte';
